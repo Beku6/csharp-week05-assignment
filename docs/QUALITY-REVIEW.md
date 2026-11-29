@@ -16,5 +16,5 @@
 
 ## Қорытынды
 
-`dotnet build --configuration Release` ескертусіз өтті, `dotnet test --configuration Release` жеті сынақтың бәрін өткізді. Төрт браузер скриншоты талап етілген сценарийлерді дәлелдейді. Соңғы түзетулер GitHub-қа жіберілгеннен кейін GitHub Actions нәтижесі тексеріледі.
+`dotnet build --configuration Release` ескертусіз өтті, `dotnet test --configuration Release` жеті сынақтың бәрін өткізді. Төрт браузер скриншоты талап етілген сценарийлерді дәлелдейді. `268efbb` коммитінен кейінгі GitHub Actions жүгірісі `46256706219` сәтті аяқталды.
 
