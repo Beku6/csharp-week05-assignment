@@ -17,4 +17,5 @@
 - CSS/JS статикалық файлдарын browser bridge бос файл етіп ашты; сондықтан стильді тексеру, JavaScript-ті браузерде растау және 4 талап етілген скриншотты алу орындалмады.
 - Серверден static assets алуға HTTP 200/жин хэмжээ байсныг ажигласан; browser bridge render талаасаа хязгаарлалттай.
 
-CI болон public repository мәртебесін GitHub-ке push кейін жаңартыңыз.
+GitHub CI run 46248566651 — restore/build/test барлығы өтті. Репозиторий PUBLIC: `https://github.com/Beku6/csharp-week05-assignment`, `main` branch. Commit author: `Beku6 <153624399+Beku6@users.noreply.github.com>`. GitHub Actions қанағаттанарлық, бірақ action Node.js 20-дан Node.js 24-ке күштеп ауысқан деген deprecation annotation берді.
+

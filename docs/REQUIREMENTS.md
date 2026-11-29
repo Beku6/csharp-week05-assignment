@@ -22,7 +22,8 @@
 | R-16 | Кемінде 4 нақты скриншот: тіркелу, кіру, Student шектеуі, Admin рұқсаты | PDF, deliverables | Браузер bridge CSS/JS assets-ті бос қайтарды; шынайы скриншоттар осы себеппен тіркелмеді | Браузер DOM тексерілді, визуалды/screenshot дәлел жоқ | Not complete |
 | R-17 | Қорытындыда кездескен мәселе мен шешім | PDF, deliverables | `docs/QUALITY-REVIEW.md` | Жоба тәжірибесі құжатталған | Complete |
 | R-18 | Бақылау сұрақтары мен жауаптары | PDF, өзіндік жұмыс | README қысқаша түсініктемесі | PDF-тегі сұрақтардың толық мәтіні құрылымды түрде тіркелмеген | Partial |
-| R-19 | GitHub Actions: restore, Release build, tests | User task brief | `.github/workflows/dotnet.yml` | GitHub Actions run тек push-тен кейін белгілі | Pending |
-| R-20 | Public GitHub репозиторий және `main` push | User task brief | Git repository | GitHub API/CLI тексерісі | Pending |
+| R-19 | GitHub Actions: restore, Release build, tests | User task brief | `.github/workflows/dotnet.yml` | Run 46248566651 — all jobs passed | Complete |
+| R-20 | Public GitHub репозиторий және `main` push | User task brief | `https://github.com/Beku6/csharp-week05-assignment` | GitHub API: PUBLIC, owner Beku6, default branch main; pushed commit `fac0a950` authored by Beku6 | Complete |
 | R-21 | Previous Week04 custom validation-ті Week05-ке порттау | User task brief, scope caveat | PDF бұл аптада custom validation сұрамайды; standard DataAnnotations қолданылды | Задание сәйкестігі | N/A |
 | R-22 | Custom ValidationAttribute + client adapter browser acceptance gate | User task brief | Week05 PDF талаптарының ішінде кастом ереже жоқ | N/A; осы жобаға қатысты емес | N/A |
+
