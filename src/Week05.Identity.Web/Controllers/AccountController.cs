@@ -52,9 +52,21 @@ public sealed class AccountController(
         var roleResult = await userManager.AddToRoleAsync(user, "Student");
         if (!roleResult.Succeeded)
         {
-            await userManager.DeleteAsync(user);
-            logger.LogError("The default Student role could not be assigned to a newly registered account.");
-            ModelState.AddModelError(string.Empty, "Тіркелу кезінде қате болды. Қайталап көріңіз.");
+            var deleteResult = await userManager.DeleteAsync(user);
+            if (deleteResult.Succeeded)
+            {
+                logger.LogError("The default Student role could not be assigned; the new account {UserId} was rolled back. Role errors: {Errors}",
+                    user.Id, string.Join(", ", roleResult.Errors.Select(error => error.Code)));
+                ModelState.AddModelError(string.Empty, "Тіркелу кезінде қате болды. Қайталап көріңіз.");
+            }
+            else
+            {
+                logger.LogCritical("The default Student role could not be assigned and rollback failed for account {UserId}. Role errors: {RoleErrors}. Delete errors: {DeleteErrors}",
+                    user.Id,
+                    string.Join(", ", roleResult.Errors.Select(error => error.Code)),
+                    string.Join(", ", deleteResult.Errors.Select(error => error.Code)));
+                ModelState.AddModelError(string.Empty, "Аккаунтты аяқтау мүмкін болмады. Қолдау қызметіне хабарласыңыз.");
+            }
             return View(model);
         }
 

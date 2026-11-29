@@ -93,6 +93,34 @@ public sealed class IdentityFlowTests
     }
 
     [Fact]
+    public async Task FailedStudentRoleAssignmentRollsBackTheNewAccount()
+    {
+        using var factory = new TestWebApplicationFactory(failRoleAssignment: true);
+        using var client = CreateClient(factory);
+
+        var response = await RegisterAsync(client, "rollback@example.test");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Тіркелу кезінде қате болды", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
+        using var scope = factory.Services.CreateScope();
+        Assert.Null(await scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>().FindByEmailAsync("rollback@example.test"));
+    }
+
+    [Fact]
+    public async Task FailedRollbackShowsSupportMessageAndLeavesAnAuditTrail()
+    {
+        using var factory = new TestWebApplicationFactory(failRoleAssignment: true, failRollback: true);
+        using var client = CreateClient(factory);
+
+        var response = await RegisterAsync(client, "rollback-failed@example.test");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Қолдау қызметіне хабарласыңыз", WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync()));
+        using var scope = factory.Services.CreateScope();
+        Assert.NotNull(await scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>().FindByEmailAsync("rollback-failed@example.test"));
+    }
+
+    [Fact]
     public async Task DuplicateEmailIsRejectedWithoutCreatingASecondAccount()
     {
         using var factory = new TestWebApplicationFactory();

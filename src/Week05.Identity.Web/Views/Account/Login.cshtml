@@ -5,7 +5,7 @@
   <form asp-action="Login" method="post" class="auth-card">
     <h2>Жүйеге кіру</h2><p class="muted">Email мен құпиясөзді енгізіңіз.</p>
     @if (ViewData["Registered"] is true) { <div class="notice success" role="status">Тіркелу сәтті аяқталды. Енді жүйеге кіріңіз.</div> }
-    <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+    @if (!ViewData.ModelState.IsValid) { <div asp-validation-summary="All" class="validation-summary" role="alert"></div> }
     <input asp-for="ReturnUrl" type="hidden" />
     <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="username" placeholder="name@example.com" /><span asp-validation-for="Email" class="field-error"></span></div>
     <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" placeholder="Құпиясөз" /><span asp-validation-for="Password" class="field-error"></span></div>
